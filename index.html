@@ -1,0 +1,279 @@
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  </head>
+<body>
+  <!-- ====== STEP 1: Friend's Name ====== -->
+  <h1>Happy Birthday, <span style="color:#ff6b6b;">MARYAM-Bestie</span>!</h1>
+  <p>Click the button to open your surprise 🎁</p>
+
+
+  <!-- ====== STEP 2: Button (Checkbox + Label) ====== -->
+  <input type="checkbox" id="open">
+  <label for="open">Open It</label>
+
+  <!-- ====== STEP 3: Surprise Section ====== -->
+  <!-- ====== STEP 3: Surprise Section ====== -->
+<div class="surprise">
+  <!-- Cake -->
+  <div class="cake">
+    <div class="candles">
+      <div class="candle"></div>
+      <div class="candle"></div>
+      <div class="candle"></div>
+    </div>
+    <div class="layer top"></div>
+    <div class="layer mid"></div>
+    <div class="layer bot"></div>
+  </div>
+
+  <!-- Knife -->
+  <div class="knife">
+    <div class="blade"></div>
+    <div class="handle"></div>
+  </div>
+
+  <!-- Headline -->
+  <div class="headline">🎉 Happy Birthday! 🎉</div>
+
+  <!-- Wishes -->
+  <div class="wishes">
+    <p>May you live long and happy 🎂</p>
+    <p>Wishing you success and joy 🌟</p>
+    <p>Have a brilliant year ahead 🎁</p>
+  </div>
+
+  <!-- ✅ Gift Button (inside surprise) -->
+  <div class="gift-btn">
+  <a href="bit.html" class="gift-link">A little gift awaiting for you 🎁</a>
+</div>
+
+</body>
+</html>
+
+</body>
+  <style>
+    /* ========== BASIC RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f1724; /* dark blue background */
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    /* ========== TITLE / NAME ========== */
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #ffd166;
+    }
+    p {
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    /* ========== TOGGLE SYSTEM (NO JS) ========== */
+    #open {
+      display: none;
+    }
+    label {
+      background: #ff6b6b;
+      padding: 12px 24px;
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    label:hover {
+      background: #ff3b3b;
+    }
+
+    /* ========== SURPRISE AREA ========== */
+    .surprise {
+      margin-top: 30px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.8s ease;
+    }
+    /* When checkbox is checked -> show surprise */
+    #open:checked ~ .surprise {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ========== CAKE DESIGN ========== */
+    .cake {
+      width: 200px;
+      margin: 0 auto;
+      position: relative;
+      margin-top: 30px;
+    }
+    .layer {
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(#ffdede, #ffbebe);
+    }
+    .top {
+      background: linear-gradient(#fff8ee, #ffe6c9);
+      width: 150px;
+      margin-left: 25px;
+    }
+    .mid {
+      background: linear-gradient(#ffdede, #ffc5c5);
+    }
+    .bot {
+      background: linear-gradient(#ffd0ff, #ffb0ff);
+      width: 250px;
+      margin-left: -26px;
+    }
+
+    /* ========== CANDLES ========== */
+    .candles {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .candle {
+      width: 10px;
+      height: 30px;
+      background: #ffd166;
+      border-radius: 4px;
+      position: relative;
+    }
+    .candle::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff7b2, #ff6b6b);
+      animation: flicker 1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.2); }
+    }
+
+    /* ========== KNIFE ========== */
+    .knife {
+      width: 100px;
+      height: 20px;
+      margin: 20px auto;
+      display: flex;
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 1s ease;
+    }
+    #open:checked ~ .surprise .knife {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .blade {
+      flex: 3;
+      background: linear-gradient(to right, #f8fafc, #dbeafe);
+      border-radius: 4px;
+    }
+    .handle {
+      flex: 1;
+      background: #333;
+      border-radius: 4px;
+    }
+
+    /* ========== HEADLINE ========== */
+    .headline {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-top: 15px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 1s;
+    }
+    #open:checked ~ .surprise .headline {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== WISHES ========== */
+    .wishes {
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 1s;
+      transition-delay: 1s;
+    }
+    #open:checked ~ .surprise .wishes {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .wishes p {
+      margin: 5px 0;
+      color: #ddd;
+    }
+    /* Gift Button */
+.gift-btn {
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1s;
+  transition-delay: 1.5s; /* thoda late appear hoga */
+}
+.gift-btn button {
+  background: #ffd166;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.gift-btn button:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+/* Show gift button only after open */
+#open:checked ~ .surprise .gift-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gift-btn a {
+  display: inline-block;
+  background: #ffd166;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.gift-btn a:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+  </style>
+
+</html>

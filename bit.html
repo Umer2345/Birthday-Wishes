@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your Birthday Gifts 🎁</title>
+<style>
+  /* ====== Page base (same as you asked) ====== */
+  :root{
+    --bg:#0f1724;
+    --card:#0f1724;
+    --muted:#cbd5e1;
+    --accent:#ffd166;
+    --accent-2:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: #fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    min-height:100vh;
+    padding:28px;
+    text-align:center;
+  }
+
+  /* ====== Fancy heading with tiny particles ====== */
+  .hero{
+    width:100%;
+    max-width:1100px;
+    margin-bottom:18px;
+  }
+  .title{
+    font-size: clamp(26px, 4vw, 40px);
+    color:var(--accent);
+    margin: 6px 0 2px;
+    font-weight:800;
+    letter-spacing:0.6px;
+  }
+  .subtitle{ color:var(--muted); margin-bottom:12px }
+
+  /* decorative floating dots (pure CSS) */
+  .confetti {
+    position:relative;
+    height:28px;
+    margin-bottom:14px;
+  }
+  .confetti i{
+    position:absolute;
+    display:block;
+    width:8px;height:8px;border-radius:2px;opacity:.95;
+    animation: float 3s linear infinite;
+  }
+  .c1{ left:6%; background:#ffd166; animation-delay:0s }
+  .c2{ left:18%; background:#ffb4a2; animation-delay:.4s }
+  .c3{ left:34%; background:#93c5fd; animation-delay:.2s }
+  .c4{ left:50%; background:#6ee7b7; animation-delay:.6s }
+  .c5{ left:66%; background:#ff6b6b; animation-delay:.8s }
+  .c6{ left:82%; background:#f0abfc; animation-delay:1.1s }
+  @keyframes float{
+    0%{ transform: translateY(0) rotate(0) }
+    50%{ transform: translateY(-10px) rotate(15deg) }
+    100%{ transform: translateY(0) rotate(0) }
+  }
+
+  /* ====== Gallery grid ====== */
+  .gallery {
+    width:100%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:18px;
+    align-items:start;
+    padding:12px;
+  }
+
+  /* each card */
+  .gift {
+    background: rgba(255,255,255,0.03);
+    border-radius:14px;
+    padding:14px;
+    overflow:hidden;
+    position:relative;
+    transition: transform .28s ease, box-shadow .28s ease;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.55);
+  }
+  .gift:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(2,6,23,0.6);
+  }
+
+  .media {
+    height:150px;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  }
+  .media img {
+    width:84px;
+    height:84px;
+    object-fit:contain;
+    transition: transform .45s cubic-bezier(.2,.9,.2,1);
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55));
+  }
+  .gift:hover .media img {
+    transform: scale(1.18) rotate(-6deg);
+  }
+
+  .gift h3 {
+    margin:12px 0 6px;
+    font-size:18px;
+    color:var(--accent-2);
+  }
+  .gift p {
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    min-height:40px;
+    opacity:.95;
+  }
+
+  /* overlay label that slides up on hover (description) */
+  .desc {
+    position:absolute;
+    left:0;right:0;
+    bottom:0;
+    padding:12px;
+    transform: translateY(100%);
+    transition: transform .35s cubic-bezier(.2,.9,.2,1);
+    background: linear-gradient(180deg, rgba(2,6,23,0.0), rgba(2,6,23,0.6));
+    backdrop-filter: blur(2px);
+  }
+  .gift:hover .desc{ transform: translateY(0) }
+
+  /* small badge */
+  .tag {
+    position:absolute;
+    top:12px;
+    left:12px;
+    background: rgba(255,255,255,0.06);
+    padding:6px 8px;
+    border-radius:8px;
+    font-weight:700;
+    color:var(--accent);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+  }
+
+  /* ====== Back link and footer ====== */
+  .back {
+    margin-top:18px;
+  }
+  .back a {
+    display:inline-block;
+    padding:10px 18px;
+    background:var(--accent-2);
+    color:#fff;
+    border-radius:22px;
+    text-decoration:none;
+    font-weight:700;
+  }
+
+  /* responsive tweaks */
+  @media (max-width:480px){
+    .media{ height:120px }
+    .media img{ width:72px; height:72px }
+  }
+      .next {
+      margin-top: 12px;
+    }
+    .next a {
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 22px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .next a:hover {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="confetti" aria-hidden="true">
+      <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i>
+    </div>
+    <h1 class="title">Birthday Gifts — Pick a Surprise 🎉</h1>
+    <div class="subtitle">Click any gift to see a short note — made with heart by Umer!</div>
+  </header>
+
+  <main class="gallery" role="main">
+    <!-- Gift 1 -->
+    <article class="gift">
+      <div class="tag">Hot</div>
+      <div class="media"><img src="https://onlinegiftshop.pk/wp-content/uploads/2016/02/Polish_20211125_122951893.jpg" alt="Gift box"></div>
+      <h3>Surprise Box</h3>
+      <p class="desc">A mystery box filled with small treats — open it slowly and enjoy the little surprises inside!</p>
+    </article>
+
+    <!-- Gift 2 -->
+    <article class="gift">
+      <div class="media"><img src="https://img.drz.lazcdn.com/static/pk/p/62d5b1ba40195f75717ea2a4288d7d79.jpg_720x720q80.jpg" alt="Teddy"></div>
+      <h3>Teddy Bear</h3>
+      <p class="desc">A soft friend to hug — perfect for cozy nights and warm memories.</p>
+    </article>
+
+    <!-- Gift 3 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqksVoK9xjsNUc-ECOLKNAGnzJeD8OMrCVOQ&s" alt="Chocolate"></div>
+      <h3>Chocolate Pack</h3>
+      <p class="desc">Assorted chocolates — sweet bites to celebrate every joyful moment.</p>
+    </article>
+
+    <!-- Gift 4 -->
+    <article class="gift">
+      <div class="media"><img src="https://img.drz.lazcdn.com/static/pk/p/5bd2517b90b77d0189cd0441c02395f1.jpg_720x720q80.jpg" alt="Balloon"></div>
+      <h3>Balloon Set</h3>
+      <p class="desc">A colorful bunch of helium balloons — instantly lifts up the party mood!</p>
+    </article>
+
+    <!-- Gift 5 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtbNvuHGmO6CQhKdSZLnNGzM5R4Ynh5xGiQg&s" alt="Flower"></div>
+      <h3>Fresh Flowers</h3>
+      <p class="desc">A bouquet of fresh flowers — fragrance and beauty to brighten the day.</p>
+    </article>
+
+    <!-- Gift 6 -->
+    <article class="gift">
+      <div class="media"><img src="https://media.istockphoto.com/id/185884018/photo/generic-perfume-bottles-in-a-gift-set.jpg?s=612x612&w=0&k=20&c=uXrTxpRFuWEp5OrJ_5oxJC5i4CAd47ik-COzgg6ZbVg=" alt="Perfume"></div>
+      <h3>Fragrant Perfume</h3>
+      <p class="desc">A subtle scent to remember the moment — small bottle, big impression.</p>
+    </article>
+
+    <!-- Gift 7 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRx-D4A50Telep1doKrMzIdpR4gPhSstJ6lg&s" alt="Watch"></div>
+      <h3>Stylish Watch</h3>
+      <p class="desc">A classic watch — for punctual plans and timeless style.</p>
+    </article>
+
+    <!-- Gift 8 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsRnfjtYjHYbFUsOeIvToJvDjGzIfBHZzlxg&s" alt="Gift card"></div>
+      <h3>Gift Card</h3>
+      <p class="desc">Pick anything you like — a small token of freedom to choose.</p>
+    </article>
+
+    <!-- Gift 9 -->
+    <article class="gift">
+      <div class="media"><img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/Rockerz_650_pp_renders_main_banner.124.png?v=1740735495" alt="Headphones"></div>
+      <h3>Wireless Headphones</h3>
+      <p class="desc">Music on the go — clear sound and comfy earcups for your playlists.</p>
+    </article>
+
+    <!-- Gift 10 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnAYnIiHVtcMetR_Ik7o0yWA37o-WiUDEyyA&s" alt="Cake"></div>
+      <h3>Mini Cake</h3>
+      <p class="desc">A special tiny cake just for you — blow the candle and make a wish!</p>
+    </article>
+
+    <!-- Gift 11 -->
+    <article class="gift">
+      <div class="media"><img src="https://readings-storage.s3.ap-south-1.amazonaws.com/images/9781628724431.webp" alt="Notebook"></div>
+      <h3>Novels For You!</h3>
+      <p class="desc">Just a novel picture because you like it.</p>
+    </article>
+
+    <!-- Gift 12 -->
+    <article class="gift">
+      <div class="media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2r7yYdWHoTuEoBBZrRYpJXi_xd0y3F_LY_A&s" alt="Surprise"></div>
+      <h3>Little Surprise</h3>
+      <p class="desc">A tiny handcrafted item — simple, personal, and made with care.</p>
+    </article>
+  </main>
+
+  
+
+    <div class="back">
+    <a href="bir.html">⬅ Back to Surprise</a>
+  </div>
+
+  <!-- ✅ NEW BUTTON for next page -->
+  <div class="next">
+    <a href="bid.html">Go to next little words by me hope you like it. ➡</a>
+  </div>
+
+
+</body>
+</html>
